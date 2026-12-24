@@ -1,12 +1,5 @@
 import { expect, test } from "vitest";
-import {
-  freeSpans,
-  photoWait,
-  pickLinePlace,
-  placePhoto,
-  type PhotoPlace,
-  type Span,
-} from "./effectPlaces";
+import { freeSpans, photoWait, placePhoto, type PhotoPlace, type Span } from "./effectPlaces";
 
 const screenWidth = 1280;
 const player = { left: 192, right: 1088 };
@@ -74,14 +67,4 @@ test("a photo does not wait for the other strip, or for a photo that started lon
   expect(photoWait(1, [{ span: 0, startsAt: 1000 }], 1000)).toBe(0);
   expect(photoWait(0, [{ span: 0, startsAt: 1000 }], 1200)).toBe(100);
   expect(photoWait(0, [{ span: 0, startsAt: 1000 }], 1400)).toBe(0);
-});
-
-test("a name line takes the first free place", () => {
-  expect(pickLinePlace([], 8)).toBe(0);
-  expect(pickLinePlace([0, 1, 3], 8)).toBe(2);
-});
-
-test("with no free place, a name line covers the line that is there for the longest time", () => {
-  expect(pickLinePlace([2, 0, 1], 3)).toBe(2);
-  expect(pickLinePlace([2, 0, 1, 2], 3)).toBe(0);
 });

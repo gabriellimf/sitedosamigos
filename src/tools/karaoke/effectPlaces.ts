@@ -86,9 +86,3 @@ export function photoWait(
   const free = Math.max(...starts) + photoDistance;
   return Math.min(Math.max(free - now, 0), longestPhotoWait);
 }
-
-/** The first free place. With no free place, the one with the oldest line. `taken` has the oldest line first. */
-export function pickLinePlace(taken: number[], placeCount: number): number {
-  const lastUses = Array.from({ length: placeCount }, (_, place) => taken.lastIndexOf(place));
-  return lastUses.indexOf(Math.min(...lastUses));
-}

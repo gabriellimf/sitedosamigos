@@ -26,8 +26,6 @@ const config: Config = {
         night: "#1f1942",
         sun,
         mango,
-        mint,
-        blossom,
         lagoon: "#0f766e",
         ocean: "#1d4ed8",
       },
@@ -53,11 +51,6 @@ const config: Config = {
         result: ["clamp(1.75rem, 2.4vw + 3.5vh, 12rem)", { lineHeight: "1.25" }],
         action: ["clamp(1.375rem, 1.2vw + 2vh, 6rem)", { lineHeight: "1.2" }],
         footnote: ["clamp(1rem, 0.6vw + 0.9vh, 3rem)", { lineHeight: "1.3" }],
-        // The vw part keeps the text in the strip at the side of the player, the vh part keeps it in its row.
-        reaction: ["clamp(1rem, min(1.5vw, 3vh), 5rem)", { lineHeight: "1.2" }],
-        "reaction-name": ["clamp(1.25rem, min(1.9vw, 3.8vh), 6.5rem)", { lineHeight: "1.2" }],
-        "reaction-long": ["clamp(0.875rem, min(1.2vw, 2.15vh), 4rem)", { lineHeight: "1.2" }],
-        "reaction-long-name": ["clamp(1rem, min(1.5vw, 2.7vh), 5rem)", { lineHeight: "1.1" }],
       },
       spacing: {
         cube: "clamp(7rem, min(60vw, 37vh, 53vh - 7.6vw), 60rem)",
@@ -78,8 +71,6 @@ const config: Config = {
         firework: "min(50vw, 34vh)",
       },
       keyframes: {
-        "fade-in": { "0%": { opacity: "0" } },
-        "fade-out": { "100%": { opacity: "0" } },
         // Chrome 85 runs a transform with a percentage on the main thread, and that is too slow for a TV.
         confetti: {
           "0%": {
@@ -115,7 +106,6 @@ const config: Config = {
         },
       },
       animation: {
-        "name-line": "fade-in 0.2s linear, fade-out 0.2s linear 2.8s forwards",
         confetti: "confetti 3s linear both",
         firework: "firework 1.9s ease-out both",
         rise: "rise 4s linear both",
