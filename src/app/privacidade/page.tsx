@@ -16,7 +16,7 @@ const sections = [
   },
   {
     title: "Os jurados",
-    text: "O nome fica guardado no seu navegador até você tocar em “trocar nome”. A cada reação, o seu navegador envia o nome e a reação à Ably, a empresa que entrega as mensagens, e eles aparecem em todas as telas abertas em “Vou cantar”. O nosso servidor não recebe o nome. A Ably guarda cada mensagem em geral por cerca de 2 minutos, e no máximo por 24 horas. Ela também recebe o endereço IP e dados do navegador dos jurados e das telas, e apaga os registros de conexão em até 30 dias. Um código aleatório, sem o seu nome, identifica cada conexão. A Ably pode guardar esse código por até 13 meses depois do fim do mês de cobrança, para medir o uso e cobrar pelo serviço, e grava em cada navegador o tipo de conexão. Ela pode tratar os dados em vários países.",
+    text: "O nome fica guardado no seu navegador até você tocar em “trocar nome”. A cada reação, o seu navegador envia o nome e a reação à Ably, a empresa que entrega as mensagens, e ela os entrega a todas as telas abertas em “Vou cantar”. Essas telas mostram só a reação, sem o nome. O nosso servidor não recebe o nome. A Ably guarda cada mensagem em geral por cerca de 2 minutos, e no máximo por 24 horas. Ela também recebe o endereço IP e dados do navegador dos jurados e das telas, e apaga os registros de conexão em até 30 dias. Um código aleatório, sem o seu nome, identifica cada conexão. A Ably pode guardar esse código por até 13 meses depois do fim do mês de cobrança, para medir o uso e cobrar pelo serviço, e grava em cada navegador o tipo de conexão. Ela pode tratar os dados em vários países.",
   },
   {
     title: "O vídeo do YouTube",

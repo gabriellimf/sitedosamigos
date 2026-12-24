@@ -1,26 +1,7 @@
 import Image from "next/image";
 import { memo } from "react";
 import { LifebuoyIcon } from "@/components/icons";
-import type {
-  ConfettiSheet,
-  FireworkBurst,
-  LinePlace,
-  RisingPhoto,
-  StageEffect,
-} from "./createEffect";
-import type { ReactionType } from "./reactions";
-
-const lineTexts: Record<ReactionType, string> = {
-  confetes: "mandou confetes",
-  fogos: "soltou fogos",
-  socorro: "pediu socorro",
-};
-
-const lineClasses: Record<ReactionType, string> = {
-  confetes: "border-blossom text-blossom",
-  fogos: "border-mint text-mint",
-  socorro: "border-sun text-sun",
-};
+import type { ConfettiSheet, FireworkBurst, RisingPhoto, StageEffect } from "./createEffect";
 
 const burstClasses: Record<FireworkBurst["color"], string> = {
   sun: "bg-firework-sun",
@@ -32,8 +13,6 @@ const burstClasses: Record<FireworkBurst["color"], string> = {
 // On the image and not on the moving box: a rounded clip around a moving child is slow on a TV.
 const photoClasses = "size-full rounded-card border-4 border-white bg-grape";
 
-const shortNameLength = 10;
-
 export const EffectView = memo(function EffectView({ effect }: { effect: StageEffect }) {
   return (
     <>
@@ -42,30 +21,9 @@ export const EffectView = memo(function EffectView({ effect }: { effect: StageEf
       {effect.type === "fogos" &&
         effect.bursts.map((burst, index) => <Firework key={index} {...burst} />)}
       {effect.type === "socorro" && <Photo {...effect.photo} />}
-      {effect.line && <NameLine type={effect.type} name={effect.name} {...effect.line} />}
     </>
   );
 });
-
-type NameLineProps = LinePlace & { type: ReactionType; name: string };
-
-function NameLine({ type, name, left, top, width }: NameLineProps) {
-  const isShort = Array.from(name).length <= shortNameLength;
-  const textClasses = isShort ? "text-reaction" : "text-reaction-long";
-  const nameClasses = isShort
-    ? "block truncate text-reaction-name"
-    : "line-clamp-2 break-words text-reaction-long-name";
-  return (
-    <div className="absolute z-20 animate-name-line px-[0.6vw]" style={{ left, top, width }}>
-      <p
-        className={`rounded-2xl border-2 bg-ink px-[0.4em] py-[0.2em] text-center font-medium ${textClasses} ${lineClasses[type]}`}
-      >
-        <span className={`font-semibold text-white ${nameClasses}`}>{name}</span>
-        <span className="block truncate">{lineTexts[type]}</span>
-      </p>
-    </div>
-  );
-}
 
 function Confetti({ left, top, drift, spin }: ConfettiSheet) {
   return (

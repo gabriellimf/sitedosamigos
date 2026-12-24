@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { addEffect, createEffect, type EffectArea, type StageEffect } from "./createEffect";
+import { createEffect, type EffectArea, type StageEffect } from "./createEffect";
 import { EffectView, ReactionPhoto } from "./EffectView";
 import { hasRoomForEffect } from "./reactions";
 import { useStageRoom } from "./useRoom";
@@ -47,20 +47,20 @@ export function EffectLayer({ photos, playerRef, isSongView }: EffectLayerProps)
     setEffects(running);
   }
 
-  useStageRoom((reaction) => {
+  useStageRoom(({ type }) => {
     if (!areaRef.current || !hasRoomForEffect(runningRef.current.length)) return;
 
     const id = nextIdRef.current;
     nextIdRef.current += 1;
     const effect = createEffect({
       id,
-      reaction,
+      type,
       running: runningRef.current,
       photos,
       area: areaRef.current,
       now: performance.now(),
     });
-    update(addEffect(runningRef.current, effect));
+    update([...runningRef.current, effect]);
     setTimeout(
       () => update(runningRef.current.filter((other) => other.id !== id)),
       effect.lifetime,

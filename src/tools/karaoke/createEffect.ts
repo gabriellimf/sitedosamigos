@@ -1,12 +1,5 @@
-import {
-  freeSpans,
-  photoWait,
-  pickLinePlace,
-  placePhoto,
-  type PhotoPlace,
-  type Span,
-} from "./effectPlaces";
-import type { Reaction } from "./reactions";
+import { freeSpans, photoWait, placePhoto, type PhotoPlace, type Span } from "./effectPlaces";
+import type { ReactionType } from "./reactions";
 
 const burstColors = ["sun", "mint", "mango", "blossom"] as const;
 
@@ -29,15 +22,9 @@ export type RisingPhoto = PhotoPlace & {
   stillRise: number;
 };
 
-export type LinePlace = { place: number; left: number; top: number; width: number };
-
 export type StageEffect = {
   id: number;
-  name: string;
-  startedAt: number;
   lifetime: number;
-  /** Null after a newer line took the place. */
-  line: LinePlace | null;
 } & (
   | { type: "confetes"; sheets: ConfettiSheet[] }
   | { type: "fogos"; bursts: FireworkBurst[] }
@@ -54,7 +41,7 @@ export type EffectArea = {
 
 type EffectOptions = {
   id: number;
-  reaction: Reaction;
+  type: ReactionType;
   running: StageEffect[];
   photos: string[];
   area: EffectArea;
@@ -66,15 +53,13 @@ type FreeArea = {
   top: number;
   width: number;
   height: number;
-  /** Below the search fields. */
-  linesTop: number;
+  fieldsBottom: number;
   isSongView: boolean;
 };
 
-const lineTime = 3000;
+const burstTime = 3000;
 const photoTime = 4000;
 const burstDistance = 1000;
-const lineRows = 6;
 
 /** Shares of the screen height that the image needs above its center, at the highest point of its way. */
 const confettiReach = 0.21;
@@ -82,7 +67,7 @@ const fireworkReach = 0.17;
 
 export function createEffect({
   id,
-  reaction,
+  type,
   running,
   photos,
   area: { width, height, player, isSongView },
@@ -90,52 +75,15 @@ export function createEffect({
 }: EffectOptions): StageEffect {
   const spans = freeSpans(width, player);
   const top = spans.length > 1 ? 0 : player.bottom;
-  const linesTop = Math.max(height * 0.27, top);
-  const free = { spans, top, width, height, linesTop, isSongView };
-  const common = {
-    id,
-    name: reaction.name,
-    startedAt: now,
-    lifetime: lineTime,
-    line: placeLine(free, running, now),
-  };
+  const fieldsBottom = Math.max(height * 0.27, top);
+  const free = { spans, top, width, height, fieldsBottom, isSongView };
 
-  if (reaction.type === "socorro") {
+  if (type === "socorro") {
     const photo = startPhoto(free, running, photos, now);
-    return { ...common, type: "socorro", lifetime: photo.wait + photoTime, photo };
+    return { id, type, lifetime: photo.wait + photoTime, photo };
   }
-  if (reaction.type === "fogos") return { ...common, type: "fogos", bursts: createBursts(free) };
-  return { ...common, type: "confetes", sheets: createSheets(free) };
-}
-
-export function addEffect(running: StageEffect[], effect: StageEffect): StageEffect[] {
-  const others = running.map((other) =>
-    other.line && other.line.place === effect.line?.place ? { ...other, line: null } : other,
-  );
-  return [...others, effect];
-}
-
-/** The rows end above the buttons of the song. */
-function placeLine(free: FreeArea, running: StageEffect[], now: number): LinePlace {
-  const [{ left, right }] = free.spans;
-  const middle = (left + right) / 2;
-  const columns =
-    free.spans.length > 1 ? free.spans : [{ left, right: middle }, { left: middle, right }];
-
-  const taken = running.flatMap(({ startedAt, line }) =>
-    line && now - startedAt < lineTime ? [line.place] : [],
-  );
-  const place = pickLinePlace(taken, columns.length * lineRows);
-
-  const column = columns[place % columns.length];
-  const row = Math.floor(place / columns.length);
-  const rowHeight = (free.height * 0.88 - free.linesTop) / lineRows;
-  return {
-    place,
-    left: column.left,
-    top: free.linesTop + row * rowHeight,
-    width: column.right - column.left,
-  };
+  if (type === "fogos") return { id, type, lifetime: burstTime, bursts: createBursts(free) };
+  return { id, type, lifetime: burstTime, sheets: createSheets(free) };
 }
 
 function startPhoto(
@@ -160,13 +108,13 @@ function startPhoto(
     // More than the height of the photo, so it is out before its element goes.
     rise: free.top - free.height - place.width * 1.4,
     // The tilted corners need 7% of the width more on each side.
-    stillRise: -between(place.width * 1.07, free.height - free.linesTop - place.width * 0.07),
+    stillRise: -between(place.width * 1.07, free.height - free.fieldsBottom - place.width * 0.07),
   };
 }
 
 /** Below the search fields, so the text of the fields can be read. */
-function burstsTop({ top, linesTop, height, isSongView }: FreeArea, reach: number): number {
-  return isSongView ? top : linesTop + reach * height;
+function burstsTop({ top, fieldsBottom, height, isSongView }: FreeArea, reach: number): number {
+  return isSongView ? top : fieldsBottom + reach * height;
 }
 
 function createSheets(free: FreeArea): ConfettiSheet[] {
