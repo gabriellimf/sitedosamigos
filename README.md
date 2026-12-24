@@ -19,6 +19,10 @@ Open http://localhost:3000.
 
 Add one entry to `src/tools/registry.ts` and one folder with the same slug to `src/app/`.
 
+## Add a sound
+
+Put an MP3 file in `public/sounds/` and deploy again. Each roll of the dice plays one of these sounds at random. Sounds of 2 to 6 seconds work best, because the cube turns until the sound ends.
+
 ## Gate
 
 ```sh
