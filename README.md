@@ -26,6 +26,12 @@ The karaoke search needs `YOUTUBE_API_KEY`. Without it, only the search does not
 
 YouTube allows 100 searches a day for each project.
 
+The karaoke jury needs `ABLY_API_KEY`. Without it, only the reactions do not work.
+
+1. Create a free account at [Ably](https://ably.com/) and one app in it.
+2. Create an API key for the app. Give it only the capabilities "Publish" and "Subscribe", and only on the channel `karaoke`.
+3. Put the key in the same two places as the YouTube key.
+
 ## Add a tool
 
 Add one entry to `src/tools/registry.ts` and one folder with the same slug to `src/app/`.
@@ -33,6 +39,12 @@ Add one entry to `src/tools/registry.ts` and one folder with the same slug to `s
 ## Add a sound
 
 Put an MP3 file in `public/sounds/` and deploy again. Each roll of the dice plays one of these sounds at random. Sounds of 2 to 6 seconds work best, because the cube turns until the sound ends.
+
+## Add a reaction photo
+
+Put an SVG, PNG, JPG or WebP file in `public/images/reactions/` and deploy again. The ending `.svg` must be in lower case. Each "Socorro" of the karaoke jury shows one of these photos at random.
+
+The repository and the site are public, so use only photos that everyone may see. A photo from a phone can hold the place where it was taken. Remove the location and other metadata before you add a photo.
 
 ## Gate
 

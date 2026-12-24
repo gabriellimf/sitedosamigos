@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { EffectLayer } from "./EffectLayer";
 import {
   invalidLinkMessage,
   noResultsMessage,
@@ -20,7 +21,7 @@ function ignoreHeldEnter(event: React.KeyboardEvent) {
   if (event.key === "Enter" && event.repeat) event.preventDefault();
 }
 
-export function KaraokeStage() {
+export function KaraokeStage({ reactionPhotos }: { reactionPhotos: string[] }) {
   const [text, setText] = useState("");
   const [link, setLink] = useState("");
   const [songs, setSongs] = useState<Song[]>([]);
@@ -99,8 +100,9 @@ export function KaraokeStage() {
   return (
     <main
       onKeyDown={ignoreHeldEnter}
-      className="relative flex min-h-screen flex-col items-center gap-gap py-safe-y supports-[min-height:100dvh]:min-h-dvh"
+      className="relative isolate flex min-h-screen flex-col items-center gap-gap py-safe-y supports-[min-height:100dvh]:min-h-dvh"
     >
+      <EffectLayer photos={reactionPhotos} playerRef={hostRef} isSongView={isSongView} />
       {!isSongView && (
         <SearchView
           text={text}
@@ -120,7 +122,7 @@ export function KaraokeStage() {
       <div
         ref={hostRef}
         className={`h-player-stacked min-h-[200px] w-full min-w-[200px] bg-black landscape:h-player-h landscape:w-player-w ${
-          isSongView ? "" : "invisible absolute top-0"
+          isSongView ? "" : "invisible absolute top-safe-y"
         }`}
       />
       {isSongView && (

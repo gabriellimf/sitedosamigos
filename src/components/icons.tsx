@@ -150,6 +150,48 @@ export function MicrophoneIcon({ className }: IconProps) {
   );
 }
 
+export function ConfettiIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="4 4 56 56" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M19 25 39 45 11 57a3 3 0 0 1-4-4Z" />
+      <circle cx="14" cy="13" r="4" />
+      <circle cx="54" cy="47" r="4" />
+      <circle cx="44" cy="21" r="4" />
+      <path d="M25 6l7 2-2 7-7-2ZM51 7l6 5-5 6-6-5ZM47 33l7-2 2 7-7 2Z" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+        d="M29 25q7-3 5-10M40 35q3-6 9-5"
+      />
+    </svg>
+  );
+}
+
+export function FireworkIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M32 16V7M41 19l6-6M44 28h9M41 37l6 6M23 37l-6 6M20 28h-9M23 19l-6-6M32 40v17" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="32" cy="28" r="5" />
+        <circle cx="50" cy="55" r="3" />
+        <circle cx="14" cy="55" r="3" />
+      </g>
+    </LineIcon>
+  );
+}
+
+export function LifebuoyIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <circle cx="32" cy="32" r="26" />
+      <circle cx="32" cy="32" r="11" />
+      <path d="M14 14l10 10M50 14 40 24M50 50 40 40M14 50l10-10" />
+    </LineIcon>
+  );
+}
+
 export function JuryIcon({ className }: IconProps) {
   return (
     <svg viewBox="13 4 56 56" fill="currentColor" aria-hidden="true" className={className}>

@@ -5,6 +5,7 @@ import { buttonClasses } from "./buttonClasses";
 import { JuryInvite } from "./JuryInvite";
 import { ResultList } from "./ResultList";
 import type { Song } from "./searchYouTube";
+import { solidTextClasses } from "./solidTextClasses";
 
 export type FocusTarget = "search-field" | "link-field" | { songId: string };
 
@@ -68,7 +69,7 @@ export function SearchView({
       <div className="flex flex-col gap-[1.6vh] text-card-description">
         <form ref={searchFormRef} onSubmit={submitSearch} className={formClasses}>
           <label htmlFor="song-search" className={labelClasses}>
-            Busque uma música
+            <span className={solidTextClasses}>Busque uma música</span>
           </label>
           <input
             id="song-search"
@@ -87,7 +88,7 @@ export function SearchView({
         </form>
         <form onSubmit={submitLink} className={formClasses}>
           <label htmlFor="video-link" className={labelClasses}>
-            Ou cole um link do YouTube
+            <span className={solidTextClasses}>Ou cole um link do YouTube</span>
           </label>
           <input
             id="video-link"
@@ -107,7 +108,7 @@ export function SearchView({
 
       <div className="min-h-[1.3em] text-card-description font-medium">
         <p role="alert" className="text-sun">
-          {message}
+          {message && <span className={solidTextClasses}>{message}</span>}
         </p>
         <p role="status">{isSearching && "Buscando..."}</p>
       </div>
@@ -127,7 +128,11 @@ export function SearchView({
 
       <footer className="mt-auto flex flex-wrap justify-between gap-x-gap text-footnote text-mist">
         <JuryInvite />
-        {songs.length > 0 && <p>Resultados do YouTube</p>}
+        {songs.length > 0 && (
+          <p>
+            <span className={solidTextClasses}>Resultados do YouTube</span>
+          </p>
+        )}
       </footer>
     </div>
   );
