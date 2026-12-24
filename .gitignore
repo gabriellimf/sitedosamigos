@@ -155,3 +155,19 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Next.js generated types
+next-env.d.ts
+
+# Vercel
+.vercel
+
+# Misc
+.DS_Store
+*.pem
+
+# Local tool files
+CLAUDE.local.md
+.claude/settings.local.json
+.codegraph/
+.maestri/
