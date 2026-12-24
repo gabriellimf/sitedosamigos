@@ -26,6 +26,15 @@ test.each(["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"])(
   },
 );
 
+test.each([
+  ["ArrowRight", null],
+  ["ArrowLeft", null],
+  ["ArrowDown", 2],
+  ["ArrowUp", 0],
+])("in a text field, %s gives %s", (key, next) => {
+  expect(nextFocusIndex(key, 1, 3, true)).toBe(next);
+});
+
 test("does not move when there are no focusable elements", () => {
   expect(nextFocusIndex("ArrowRight", -1, 0)).toBeNull();
 });

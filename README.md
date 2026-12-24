@@ -15,6 +15,17 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Environment variables
+
+The karaoke search needs `YOUTUBE_API_KEY`. Without it, only the search does not work.
+
+1. Create a project in the [Google Cloud console](https://console.cloud.google.com/).
+2. Turn on "YouTube Data API v3" for the project.
+3. Create an API key and restrict it to that API.
+4. Copy `.env.example` to `.env.local` and put the key there. For the deployed site, add the same variable in the Vercel project settings.
+
+YouTube allows 100 searches a day for each project.
+
 ## Add a tool
 
 Add one entry to `src/tools/registry.ts` and one folder with the same slug to `src/app/`.

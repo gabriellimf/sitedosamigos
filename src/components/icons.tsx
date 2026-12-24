@@ -139,7 +139,32 @@ function HourglassIcon({ className }: IconProps) {
   );
 }
 
+export function MicrophoneIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="7 5 52 52" fill="currentColor" aria-hidden="true" className={className}>
+      <g transform="rotate(42 32 32)">
+        <path d="M19 15a13 13 0 0 1 26 0v5H19Z" />
+        <path d="M20 25h24a12 12 0 0 1-4 7l-3 25a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4l-3-25a12 12 0 0 1-4-7Z" />
+      </g>
+    </svg>
+  );
+}
+
+export function JuryIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="13 4 56 56" fill="currentColor" aria-hidden="true" className={className}>
+      <path
+        fillRule="evenodd"
+        d="M22 4h20a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z
+           M22 9a3 3 0 0 0-3 3v40a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V12a3 3 0 0 0-3-3Z"
+      />
+      <path d="M32 20l3.500 7.500 8 1-6 5.500 1.500 8-7-4-7 4 1.500-8-6-5.500 8-1Z" />
+    </svg>
+  );
+}
+
 export const toolIcons: Record<ToolIcon, React.ComponentType<IconProps>> = {
   "masked-die": MaskedDieIcon,
   hourglass: HourglassIcon,
+  microphone: MicrophoneIcon,
 };

@@ -13,13 +13,14 @@ export function ArrowKeyNavigation({ children }: { children: React.ReactNode }) 
 
       const focusables = Array.from(
         containerRef.current?.querySelectorAll<HTMLElement>(
-          "a[href], button:not(:disabled)",
+          "a[href], button:not(:disabled), input:not(:disabled)",
         ) ?? [],
       );
       const current = focusables.findIndex(
         (element) => element === document.activeElement,
       );
-      const next = nextFocusIndex(event.key, current, focusables.length);
+      const inTextField = document.activeElement instanceof HTMLInputElement;
+      const next = nextFocusIndex(event.key, current, focusables.length, inTextField);
       if (next === null) return;
 
       event.preventDefault();
