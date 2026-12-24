@@ -1,6 +1,6 @@
-export type ToolColor = "raspberry" | "night";
+export type ToolColor = "raspberry" | "night" | "lagoon";
 
-export type ToolIcon = "masked-die" | "hourglass";
+export type ToolIcon = "masked-die" | "hourglass" | "microphone";
 
 export type Tool = {
   slug: string;
@@ -18,6 +18,14 @@ export const tools: Tool[] = [
     description: "Role e descubra quem troca",
     color: "raspberry",
     icon: "masked-die",
+    status: "available",
+  },
+  {
+    slug: "karaoke",
+    name: "Karaoke",
+    description: "Cante e encare os jurados",
+    color: "lagoon",
+    icon: "microphone",
     status: "available",
   },
   {

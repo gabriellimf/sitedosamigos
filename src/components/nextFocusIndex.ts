@@ -10,9 +10,11 @@ export function nextFocusIndex(
   key: string,
   current: number,
   count: number,
+  inTextField = false,
 ): number | null {
   const step = steps.get(key);
   if (step === undefined || count === 0) return null;
+  if (inTextField && (key === "ArrowLeft" || key === "ArrowRight")) return null;
   if (current === -1) return 0;
 
   const next = current + step;
