@@ -1,6 +1,106 @@
+import type { FaceIcon } from "@/tools/dado-ladrao/faces";
 import type { ToolIcon } from "@/tools/registry";
 
 type IconProps = { className?: string };
+
+function LineIcon({ className, children }: IconProps & { children: React.ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M40 12 20 32l20 20" />
+    </LineIcon>
+  );
+}
+
+function ArrowLeftIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path fill="currentColor" d="M30 10 7 32l23 22V41h26V23H30Z" />
+    </LineIcon>
+  );
+}
+
+function ArrowRightIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path fill="currentColor" d="M34 10l23 22-23 22V41H8V23h26Z" />
+    </LineIcon>
+  );
+}
+
+function TwoPeopleIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M18 11h28M39 4l7 7-7 7M25 4l-7 7 7 7" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="16" cy="32" r="8" />
+        <circle cx="48" cy="32" r="8" />
+        <path d="M2 60v-4a14 14 0 0 1 28 0v4ZM34 60v-4a14 14 0 0 1 28 0v4Z" />
+      </g>
+    </LineIcon>
+  );
+}
+
+function AnyPersonIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <g fill="currentColor" stroke="none">
+        <circle cx="24" cy="23" r="11" />
+        <path d="M4 60v-3a20 20 0 0 1 40 0v3Z" />
+        <circle cx="52" cy="35" r="4" />
+      </g>
+      <path d="M44 11a8 8 0 1 1 11 7.5c-2.5 1-3 2.5-3 5" />
+    </LineIcon>
+  );
+}
+
+function NoSwapIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <circle cx="32" cy="32" r="27" />
+      <path d="M13 13 51 51" />
+      <path strokeWidth="5" d="M30 22h16M40 16l6 6-6 6M34 42H18M24 36l-6 6 6 6" />
+    </LineIcon>
+  );
+}
+
+function RollAgainIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M55 32a23 23 0 1 1-7-16.5L55 22M55 7v15H40" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="25" cy="25" r="4" />
+        <circle cx="39" cy="39" r="4" />
+        <circle cx="32" cy="32" r="4" />
+      </g>
+    </LineIcon>
+  );
+}
+
+export const faceIcons: Record<FaceIcon, React.ComponentType<IconProps>> = {
+  "arrow-left": ArrowLeftIcon,
+  "two-people": TwoPeopleIcon,
+  "any-person": AnyPersonIcon,
+  "no-swap": NoSwapIcon,
+  "arrow-right": ArrowRightIcon,
+  "roll-again": RollAgainIcon,
+};
 
 function MaskedDieIcon({ className }: IconProps) {
   return (
