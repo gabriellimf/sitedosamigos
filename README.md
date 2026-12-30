@@ -26,7 +26,7 @@ The karaoke search needs `YOUTUBE_API_KEY`. Without it, only the search does not
 
 YouTube allows 100 searches a day for each project.
 
-The karaoke jury needs `ABLY_API_KEY`. Without it, only the reactions do not work.
+The karaoke jury needs `ABLY_API_KEY`. Without it, only the reactions and the scores do not work.
 
 1. Create a free account at [Ably](https://ably.com/) and one app in it.
 2. Create an API key for the app. Give it only the capabilities "Publish" and "Subscribe", and only on the channel `karaoke`.

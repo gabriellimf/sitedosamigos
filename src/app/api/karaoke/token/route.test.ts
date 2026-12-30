@@ -31,16 +31,13 @@ function requestToken(params: Record<string, string>) {
   return GET(new NextRequest(url));
 }
 
-test.each([
-  ["stage", "subscribe"],
-  ["jury", "publish"],
-])("the token of the %s can only %s, on one channel", async (role, operation) => {
+test.each(["stage", "jury"])("the token of the %s works on one channel only", async (role) => {
   const response = await requestToken({ role, id });
 
   expect(response.status).toBe(200);
   expect(response.headers.get("Cache-Control")).toBe("no-store");
   expect(await response.json()).toEqual({
-    capability: { karaoke: [operation] },
+    capability: { karaoke: ["publish", "subscribe"] },
     clientId: `${role}-${id}`,
     ttl: 600_000,
     mac: "signature",

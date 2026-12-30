@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { openJury, openStage, type RoomState } from "./openRoom";
 import type { Reaction } from "./reactions";
+import type { Ballot } from "./voting";
 
 type Change = { current: string; previous: string };
 type Message = { data: unknown; timestamp: number };
@@ -64,14 +65,22 @@ afterEach(() => {
 
 function startJury() {
   const states: RoomState[] = [];
-  const jury = openJury((state) => states.push(state));
-  return { jury, lastState: () => states[states.length - 1] };
+  const rounds: string[] = [];
+  const jury = openJury(
+    (state) => states.push(state),
+    (round) => rounds.push(round),
+  );
+  return { jury, rounds, lastState: () => states[states.length - 1] };
 }
 
 function startStage() {
   const reactions: Reaction[] = [];
-  const close = openStage((reaction) => reactions.push(reaction));
-  return { close, reactions };
+  const ballots: Ballot[] = [];
+  const { callVote, close } = openStage(
+    (reaction) => reactions.push(reaction),
+    (ballot) => ballots.push(ballot),
+  );
+  return { callVote, close, reactions, ballots };
 }
 
 test.each(["disconnected", "failed"])(
@@ -169,4 +178,44 @@ test("the stage gives only valid messages that are not old by the Ably clock", a
   receive(7, ablyNow + 60_000);
 
   expect(reactions.map(({ name }) => name)).toEqual(["Before the clock", "New"]);
+});
+
+test("the stage calls the vote and receives the ballots", async () => {
+  const { callVote, ballots, reactions } = startStage();
+  await clientAt(0).become("connected");
+
+  callVote("r1");
+  clientAt(0).receive({
+    data: { type: "ballot", round: "r1", juror: "ana", score: 8 },
+    timestamp: ablyNow,
+  });
+
+  expect(clientAt(0).published).toEqual([{ type: "vote-call", round: "r1" }]);
+  expect(ballots).toEqual([{ round: "r1", juror: "ana", score: 8 }]);
+  expect(reactions).toEqual([]);
+});
+
+test("a juror answers the vote call at once and votes with the same id, also after a drop", async () => {
+  const { jury, rounds } = startJury();
+  const juror = clientAt(0).options.authParams.id;
+  await clientAt(0).become("connected");
+
+  clientAt(0).receive({ data: { type: "vote-call", round: "r1" }, timestamp: ablyNow });
+  await clientAt(0).become("disconnected");
+  await clientAt(1).become("connected");
+  jury.vote("r1", 9);
+
+  expect(rounds).toEqual(["r1"]);
+  expect(clientAt(0).published).toEqual([{ type: "ballot", round: "r1", juror, score: null }]);
+  expect(clientAt(1).published).toEqual([{ type: "ballot", round: "r1", juror, score: 9 }]);
+});
+
+test("a juror ignores the reactions of the others", async () => {
+  const { rounds } = startJury();
+  await clientAt(0).become("connected");
+
+  clientAt(0).receive({ data: { type: "fogos", name: "Ana" }, timestamp: ablyNow });
+
+  expect(rounds).toEqual([]);
+  expect(clientAt(0).published).toEqual([]);
 });

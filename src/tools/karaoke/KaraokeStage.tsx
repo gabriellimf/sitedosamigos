@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { EffectLayer } from "./EffectLayer";
+import { EffectLayer, type EffectLayerHandle } from "./EffectLayer";
 import {
   invalidLinkMessage,
   noResultsMessage,
@@ -15,7 +15,9 @@ import { requestSongs } from "./requestSongs";
 import { SearchView, type FocusTarget } from "./SearchView";
 import type { Song } from "./searchYouTube";
 import { SongView, type Playback } from "./SongView";
+import { useVoting } from "./useVoting";
 import { useYouTubePlayer } from "./useYouTubePlayer";
+import { VotingView } from "./VotingView";
 
 function ignoreHeldEnter(event: React.KeyboardEvent) {
   if (event.key === "Enter" && event.repeat) event.preventDefault();
@@ -31,6 +33,10 @@ export function KaraokeStage({ reactionPhotos }: { reactionPhotos: string[] }) {
   /** Null shows the search view. */
   const [playback, setPlayback] = useState<Playback | null>(null);
   const latestSearchRef = useRef(0);
+  const effectsRef = useRef<EffectLayerHandle>(null);
+  const { voting, start: startVoting, close: closeVoting } = useVoting(({ type }) =>
+    effectsRef.current?.show(type),
+  );
 
   const { hostRef, load, stop, pause, resume } = useYouTubePlayer({
     onPlaying: () => setPlayback("playing"),
@@ -42,6 +48,7 @@ export function KaraokeStage({ reactionPhotos }: { reactionPhotos: string[] }) {
       setSongs([]);
       setFocusTarget("search-field");
       showSearch(null);
+      startVoting();
     },
     onError: (code) => showSearch(playerErrorMessage(code)),
     onLoadFailure: () => showSearch(playerNotLoadedMessage),
@@ -102,8 +109,14 @@ export function KaraokeStage({ reactionPhotos }: { reactionPhotos: string[] }) {
       onKeyDown={ignoreHeldEnter}
       className="relative isolate flex min-h-screen flex-col items-center gap-gap py-safe-y supports-[min-height:100dvh]:min-h-dvh"
     >
-      <EffectLayer photos={reactionPhotos} playerRef={hostRef} isSongView={isSongView} />
-      {!isSongView && (
+      <EffectLayer
+        ref={effectsRef}
+        photos={reactionPhotos}
+        playerRef={hostRef}
+        isSongView={isSongView}
+      />
+      {voting !== null && <VotingView voting={voting} onClose={closeVoting} />}
+      {!isSongView && voting === null && (
         <SearchView
           text={text}
           link={link}
