@@ -1,12 +1,7 @@
-import { createHttpClient, type capabilityOp, type TokenRequest } from "@ably/pubsub-server";
-import { roomChannel, type RoomRole } from "./room";
+import { createHttpClient, type TokenRequest } from "@ably/pubsub-server";
+import { roomChannel } from "./room";
 
 export type TokenError = "invalid-request" | "token-unavailable" | "token-failed";
-
-const operations: Record<RoomRole, capabilityOp[]> = {
-  stage: ["subscribe"],
-  jury: ["publish"],
-};
 
 const lifetime = 10 * 60 * 1000;
 
@@ -24,7 +19,7 @@ export async function createRoomToken(
   try {
     // The library logs to the console by default, and its error texts can hold the key name.
     return await createHttpClient({ key, logLevel: 0 }).auth.createTokenRequest({
-      capability: { [roomChannel]: operations[role] },
+      capability: { [roomChannel]: ["publish", "subscribe"] },
       clientId: `${role}-${id}`,
       ttl: lifetime,
     });

@@ -4,6 +4,7 @@ import { ConfettiIcon, FireworkIcon, LifebuoyIcon } from "@/components/icons";
 import { textLinkClasses } from "@/components/textLinkClasses";
 import type { RoomState } from "./openRoom";
 import { canPress, cooldown, reactionTypes, type ReactionType } from "./reactions";
+import { ScoreDialog } from "./ScoreDialog";
 import { useJuryRoom } from "./useRoom";
 
 const buttons = {
@@ -33,7 +34,7 @@ const stateMessages: Record<RoomState, string> = {
 type ReactionPadProps = { name: string; onClearName: () => void };
 
 export function ReactionPad({ name, onClearName }: ReactionPadProps) {
-  const { state, send } = useJuryRoom();
+  const { state, send, round, vote, closeVoting } = useJuryRoom();
   const lastPressesRef = useRef<Partial<Record<ReactionType, number>>>({});
   const [resting, setResting] = useState<ReactionType[]>([]);
   const isConnected = state === "connected";
@@ -85,6 +86,18 @@ export function ReactionPad({ name, onClearName }: ReactionPadProps) {
           );
         })}
       </div>
+      {round !== null && (
+        <ScoreDialog
+          key={round}
+          isConnected={isConnected}
+          stateMessage={stateMessages[state]}
+          onVote={(score) => {
+            vote(round, score);
+            closeVoting();
+          }}
+          onClose={closeVoting}
+        />
+      )}
     </>
   );
 }

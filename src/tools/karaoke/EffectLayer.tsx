@@ -1,10 +1,12 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { createEffect, type EffectArea, type StageEffect } from "./createEffect";
 import { EffectView, ReactionPhoto } from "./EffectView";
-import { hasRoomForEffect } from "./reactions";
-import { useStageRoom } from "./useRoom";
+import { hasRoomForEffect, type ReactionType } from "./reactions";
+
+export type EffectLayerHandle = { show: (type: ReactionType) => void };
 
 type EffectLayerProps = {
+  ref: React.Ref<EffectLayerHandle>;
   photos: string[];
   playerRef: React.RefObject<HTMLElement | null>;
   isSongView: boolean;
@@ -22,7 +24,7 @@ const LoadedPhotos = memo(function LoadedPhotos({ photos }: { photos: string[] }
 });
 
 /** The YouTube terms allow nothing in front of the player, so this layer is below all of the stage. */
-export function EffectLayer({ photos, playerRef, isSongView }: EffectLayerProps) {
+export function EffectLayer({ ref, photos, playerRef, isSongView }: EffectLayerProps) {
   const [effects, setEffects] = useState<StageEffect[]>([]);
   const runningRef = useRef<StageEffect[]>([]);
   const nextIdRef = useRef(0);
@@ -47,7 +49,7 @@ export function EffectLayer({ photos, playerRef, isSongView }: EffectLayerProps)
     setEffects(running);
   }
 
-  useStageRoom(({ type }) => {
+  function show(type: ReactionType) {
     if (!areaRef.current || !hasRoomForEffect(runningRef.current.length)) return;
 
     const id = nextIdRef.current;
@@ -65,7 +67,9 @@ export function EffectLayer({ photos, playerRef, isSongView }: EffectLayerProps)
       () => update(runningRef.current.filter((other) => other.id !== id)),
       effect.lifetime,
     );
-  });
+  }
+
+  useImperativeHandle(ref, () => ({ show }));
 
   return (
     <div

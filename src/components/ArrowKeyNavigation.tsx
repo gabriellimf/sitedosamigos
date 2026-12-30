@@ -11,8 +11,10 @@ export function ArrowKeyNavigation({ children }: { children: React.ReactNode }) 
       if (event.defaultPrevented) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
+      // The page behind an open dialog cannot take the focus.
+      const area = containerRef.current?.querySelector("dialog[open]") ?? containerRef.current;
       const focusables = Array.from(
-        containerRef.current?.querySelectorAll<HTMLElement>(
+        area?.querySelectorAll<HTMLElement>(
           "a[href], button:not(:disabled), input:not(:disabled)",
         ) ?? [],
       );
